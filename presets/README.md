@@ -27,7 +27,5 @@
 
 ---
 
-## 🛠️ 분리된 모듈 코드 구조
-- [PinConfig.h](./PinConfig.h): 핀 매핑
-- [ServoController.h](./ServoController.h): 서보모터 각도 제어 래퍼 모듈
-- [presets.ino](./presets.ino): 버튼 입력 감지 ➡️ 서보모터 구동 메인 스케치
+## 🛠️ 코드 구조
+- [presets.ino](./presets.ino): 핀 설정, 서보 제어, 버튼 입력 감지 ➡️ 서보모터 구동까지 단일 파일 스케치

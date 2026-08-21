@@ -1,10 +1,11 @@
-#include "PinConfig.h"
-#include "ServoController.h"
+#include <Servo.h>
 
 // Actual hardware: 1 servo (dispense gate), 1 button. No sensors —
 // pressing the button directly triggers a dispense.
-ServoController dispenser;
+const int PIN_SERVO  = 5; // MG996R Dispense Gate
+const int PIN_SELECT = 7; // Dispense button (active LOW, wired with INPUT_PULLUP)
 
+Servo dispenser;
 bool lastButtonState = HIGH;
 
 void dispenseItem() {
@@ -20,6 +21,7 @@ void setup() {
 
   pinMode(PIN_SELECT, INPUT_PULLUP);
   dispenser.attach(PIN_SERVO);
+  dispenser.write(90); // Home position
 
   Serial.println("==============================================");
   Serial.println(" Button-Triggered Dispenser ");
